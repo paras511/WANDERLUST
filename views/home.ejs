@@ -1,0 +1,134 @@
+<% layout("/layouts/biolerplate.ejs") %>
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <p class="hero-tagline">YOUR NEXT ADVENTURE AWAITS</p>
+        <h1 class="hero-title">
+            Discover <span class="hero-highlight">Extraordinary</span> Places to Stay
+        </h1>
+        <p class="hero-description">
+            From cozy mountain cabins to luxurious beachfront villas — find unique accommodations around the world, curated just for you.
+        </p>
+        <div class="hero-actions">
+            <a href="/listings" class="hero-btn hero-btn-primary">
+                <i class="fa-solid fa-magnifying-glass"></i> Explore All Listings
+            </a>
+            <% if(!currUser) { %>
+            <a href="/signup" class="hero-btn hero-btn-outline">
+                <i class="fa-solid fa-user-plus"></i> Join WanderLust
+            </a>
+            <% } %>
+        </div>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <span class="hero-stat-number"><%=allListings.length %>+</span>
+                <span class="hero-stat-label">Destinations</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+                <span class="hero-stat-number">15+</span>
+                <span class="hero-stat-label">Countries</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+                <span class="hero-stat-number">4.8</span>
+                <span class="hero-stat-label">Avg Rating</span>
+            </div>
+        </div>
+    </div>
+    <div class="hero-scroll-indicator">
+        <i class="fa-solid fa-chevron-down"></i>
+    </div>
+</section>
+
+<!-- FEATURED LISTINGS SECTION -->
+<section class="featured-section">
+    <div class="section-header">
+        <p class="section-tag">HANDPICKED FOR YOU</p>
+        <h2 class="section-title">Featured Destinations</h2>
+        <p class="section-subtitle">Explore our most loved stays from around the globe</p>
+    </div>
+    <div class="featured-grid">
+        <% let featured = allListings.slice(0, 6); %>
+        <% for(let listing of featured) { %>
+        <a href="/listings/<%= listing._id %>" class="featured-card-link">
+            <div class="featured-card">
+                <div class="featured-card-img-wrapper">
+                    <img src="<%= listing.image.url %>" alt="<%= listing.title %>" class="featured-card-img" />
+                    <div class="featured-card-badge">
+                        &#8377; <%= listing.price.toLocaleString("en-IN") %> <span>/night</span>
+                    </div>
+                </div>
+                <div class="featured-card-content">
+                    <h3 class="featured-card-title"><%= listing.title %></h3>
+                    <p class="featured-card-location">
+                        <i class="fa-solid fa-location-dot"></i> <%= listing.location %>, <%= listing.country %>
+                    </p>
+                </div>
+            </div>
+        </a>
+        <% } %>
+    </div>
+    <div class="featured-cta">
+        <a href="/listings" class="hero-btn hero-btn-primary">
+            View All Destinations <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+</section>
+
+<!-- WHY WANDERLUST SECTION -->
+<section class="why-section">
+    <div class="section-header">
+        <p class="section-tag">WHY CHOOSE US</p>
+        <h2 class="section-title">Travel with Confidence</h2>
+    </div>
+    <div class="why-grid">
+        <div class="why-card">
+            <div class="why-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3>Verified Listings</h3>
+            <p>Every property is vetted for quality, comfort, and authenticity before it goes live.</p>
+        </div>
+        <div class="why-card">
+            <div class="why-icon">
+                <i class="fa-solid fa-hand-holding-heart"></i>
+            </div>
+            <h3>Trusted Hosts</h3>
+            <p>Connect with passionate local hosts who make your stay unforgettable.</p>
+        </div>
+        <div class="why-card">
+            <div class="why-icon">
+                <i class="fa-solid fa-globe"></i>
+            </div>
+            <h3>Global Reach</h3>
+            <p>From Bali to Boston — discover stays in 15+ countries worldwide.</p>
+        </div>
+        <div class="why-card">
+            <div class="why-icon">
+                <i class="fa-solid fa-star"></i>
+            </div>
+            <h3>Honest Reviews</h3>
+            <p>Real reviews from real travelers help you book with confidence.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="cta-section">
+    <div class="cta-content">
+        <h2>Ready to List Your Property?</h2>
+        <p>Join thousands of hosts sharing their unique spaces with travelers worldwide.</p>
+        <% if(currUser) { %>
+            <a href="/listings/new" class="hero-btn hero-btn-white">
+                <i class="fa-solid fa-plus"></i> Create a Listing
+            </a>
+        <% } else { %>
+            <a href="/signup" class="hero-btn hero-btn-white">
+                <i class="fa-solid fa-user-plus"></i> Get Started Free
+            </a>
+        <% } %>
+    </div>
+</section>

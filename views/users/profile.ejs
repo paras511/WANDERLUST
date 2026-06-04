@@ -1,0 +1,74 @@
+<% layout("/layouts/biolerplate.ejs") %>
+
+<section class="profile-section">
+    <!-- Profile Header -->
+    <div class="profile-header">
+        <div class="profile-avatar">
+            <span class="profile-avatar-letter"><%= user.username.charAt(0).toUpperCase() %></span>
+        </div>
+        <div class="profile-info">
+            <h1 class="profile-name"><%= user.username %></h1>
+            <p class="profile-email"><i class="fa-solid fa-envelope"></i> <%= user.email %></p>
+            <p class="profile-joined"><i class="fa-solid fa-calendar-days"></i> Member since <%= user._id.getTimestamp().toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }) %></p>
+        </div>
+        <div class="profile-actions">
+            <a href="/listings/new" class="hero-btn hero-btn-primary profile-btn">
+                <i class="fa-solid fa-plus"></i> New Listing
+            </a>
+            <a href="/logout" class="hero-btn profile-btn-logout">
+                <i class="fa-solid fa-right-from-bracket"></i> Log Out
+            </a>
+        </div>
+    </div>
+
+    <!-- Profile Stats -->
+    <div class="profile-stats-bar">
+        <div class="profile-stat-item">
+            <span class="profile-stat-num"><%= userListings.length %></span>
+            <span class="profile-stat-text">Listings</span>
+        </div>
+    </div>
+
+    <!-- User Listings -->
+    <div class="profile-listings-section">
+        <h2 class="profile-section-title">
+            <i class="fa-solid fa-house"></i> Your Listings
+        </h2>
+        <% if(userListings.length === 0) { %>
+            <div class="profile-empty">
+                <i class="fa-solid fa-map-location-dot"></i>
+                <h3>No listings yet</h3>
+                <p>Start sharing your space with travelers around the world.</p>
+                <a href="/listings/new" class="hero-btn hero-btn-primary">
+                    <i class="fa-solid fa-plus"></i> Create Your First Listing
+                </a>
+            </div>
+        <% } else { %>
+            <div class="profile-listings-grid">
+                <% for(let listing of userListings) { %>
+                    <a href="/listings/<%= listing._id %>" class="featured-card-link">
+                        <div class="featured-card">
+                            <div class="featured-card-img-wrapper">
+                                <img src="<%= listing.image.url %>" alt="<%= listing.title %>" class="featured-card-img" />
+                                <div class="featured-card-badge">
+                                    &#8377; <%= listing.price.toLocaleString("en-IN") %> <span>/night</span>
+                                </div>
+                            </div>
+                            <div class="featured-card-content">
+                                <h3 class="featured-card-title"><%= listing.title %></h3>
+                                <p class="featured-card-location">
+                                    <i class="fa-solid fa-location-dot"></i> <%= listing.location %>, <%= listing.country %>
+                                </p>
+                                <div class="profile-listing-actions">
+                                    <a href="/listings/<%= listing._id %>/edit" class="profile-listing-btn">
+                                        <i class="fa-solid fa-pen-to-square"></i> Edit
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                <% } %>
+            </div>
+        <% } %>
+    </div>
+</section>
